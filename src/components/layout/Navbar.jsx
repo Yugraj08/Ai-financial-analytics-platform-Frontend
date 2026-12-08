@@ -9,7 +9,7 @@ export default function Navbar() {
   const items = isAdmin ? [...NAV_ITEMS, ...ADMIN_NAV_ITEMS] : NAV_ITEMS;
   return (
     <header className="app-header">
-      <Link to="/dashboard" className="wordmark"><Zap aria-hidden="true" />FinanceIQ</Link>
+      <Link to="/home" className="wordmark"><Zap aria-hidden="true" />FinanceIQ</Link>
       <nav aria-label="Main navigation" className="tab-strip">
         {items.map(item => <NavLink key={item.path} to={item.path}>{item.label}</NavLink>)}
       </nav>

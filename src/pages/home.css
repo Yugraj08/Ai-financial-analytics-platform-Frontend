@@ -1,0 +1,93 @@
+.home-page {
+  --inset: clamp(24px, 4vw, 72px);
+  background: #faf6f2;
+}
+.home-page .app-header { padding: 28px var(--inset); }
+.home-links, .home-login { display: flex; align-items: center; font-size: .9rem; font-weight: 500; }
+.home-links { gap: 32px; }
+.home-links a:hover { color: #9b310d; }
+.home-login { gap: 10px; padding: 12px 22px; background: white; border-radius: 40px; }
+.home-login:hover { background: #f6e0d1; }
+.home-hero, .home-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: var(--inset);
+  margin: 0 var(--inset);
+  padding: clamp(30px, 4vw, 72px) 0;
+}
+.home-copy h1 {
+  font-size: clamp(3.5rem, 6.75vw, 7.3rem);
+  line-height: .98;
+  letter-spacing: -.079em;
+  font-weight: 550;
+}
+.home-copy em { font-family: Georgia, serif; color: #a73310; font-weight: 400; }
+.home-copy p, .home-faq p { color: #60554e; line-height: 1.65; }
+.home-copy p { max-width: 38ch; margin: 28px 0; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.home-copy .dark-pill { font-size: 1rem; padding: 17px 26px; gap: 25px; }
+.home-copy .dark-pill:hover { background: #802509; }
+.savings-preview {
+  padding: clamp(24px, 3vw, 50px);
+  border-radius: clamp(28px, 3vw, 48px);
+  color: #fff8ed;
+  background: radial-gradient(ellipse at 85% 120%, #ffc989, transparent 53%),
+              linear-gradient(165deg, #490605, #a51804 38%, #cf4708 72%, #ee8939);
+  box-shadow: 0 32px 46px -29px #85370e88, inset 0 1px 1px #ffffff40;
+}
+.preview-top, .preview-ledger dt { display: flex; align-items: center; }
+.preview-top { justify-content: space-between; gap: 8px; }
+.preview-top h2 { font-size: clamp(1rem, 1.45vw, 1.4rem); letter-spacing: -.04em; }
+.preview-top span { font-size: .75rem; padding: 7px 12px; border-radius: 40px; background: #ffffff24; }
+.preview-value { font-size: clamp(3rem, 5vw, 5.5rem); letter-spacing: -.07em; }
+.month-bars { display: flex; height: clamp(160px, 15vw, 238px); gap: 3%; margin: 22px 0 30px; }
+.month-bars button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: white;
+}
+.month-bars button:focus-visible { outline-color: white; }
+.month-bars span {
+  width: 100%;
+  border-radius: 12px 12px 3px 3px;
+  background: repeating-linear-gradient(90deg, #ffe1bfa8 0 3px, transparent 3px 7px);
+  opacity: .82;
+}
+.month-bars button:hover span, .month-bars button[aria-pressed=true] span {
+  opacity: 1;
+  background: linear-gradient(#fff9ed, #ffd0a3);
+}
+.preview-ledger { display: grid; grid-template-columns: 1fr 1fr; padding: 18px 0; background: #fff7ecf2; color: #36190f; border-radius: 22px; }
+.preview-ledger div { padding-left: 14%; }
+.preview-ledger div + div { border-left: 1px solid #e5c9b5; }
+.preview-ledger dt { gap: 6px; font-size: .85rem; }
+.preview-ledger dd { font-size: clamp(1.3rem, 2vw, 2rem); letter-spacing: -.055em; font-weight: 550; }
+.home-faq { border-top: 1px solid #e1d7cf; align-items: start; }
+.home-faq h2 { font-size: clamp(2rem, 3vw, 3.25rem); line-height: 1.1; letter-spacing: -.065em; font-weight: 550; }
+.home-faq details { border-bottom: 1px solid #e1d7cf; }
+.home-faq summary { display: flex; justify-content: space-between; gap: 18px; cursor: pointer; padding: 18px 0; font-weight: 500; }
+.home-faq summary::-webkit-details-marker { display: none; }
+.home-faq svg { flex-shrink: 0; }
+.home-faq details[open] svg { transform: rotate(180deg); }
+.home-faq p { padding-bottom: 20px; }
+@media (max-width: 850px) {
+  .home-hero, .home-faq { grid-template-columns: minmax(0, 1fr); }
+  .home-copy h1 { font-size: clamp(2.7rem, 12vw, 5.5rem); }
+  .home-copy p { margin: 20px 0; }
+  .home-page .app-header { padding-block: 20px; }
+}
+@media (max-width: 560px) {
+  .home-page { --inset: 18px; }
+  .home-links { display: none; }
+  .home-login { padding: 10px 14px; }
+  .savings-preview { padding: 18px; }
+  .preview-ledger div { padding-left: 9%; }
+  .preview-top span { font-size: .68rem; }
+  .month-bars { margin: 14px 0 20px; }
+}
