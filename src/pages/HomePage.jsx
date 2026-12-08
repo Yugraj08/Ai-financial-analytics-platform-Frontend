@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { ArrowUpRight, ArrowDownLeft, Zap, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency } from '../utils/formatters';
+import HomeTour from './HomeTour';
 import './home.css';
 
 const months = [
@@ -57,7 +58,7 @@ export default function HomePage({ redirectSignedIn = false }) {
       <header className="app-header">
         <Link to="/home" className="wordmark"><Zap aria-hidden="true" />FinanceIQ</Link>
         <nav className="home-links" aria-label="Home navigation">
-          <a href="#preview">Preview</a><a href="#questions">FAQs</a>
+          <a href="#transactions">How it works</a><a href="#assistant">Copilot</a><a href="#questions">FAQs</a>
         </nav>
         <Link to={isAuthenticated ? "/dashboard" : "/login"} className="home-login">{isAuthenticated ? "Dashboard" : "Sign in"} <ArrowUpRight size={17} /></Link>
       </header>
@@ -70,6 +71,7 @@ export default function HomePage({ redirectSignedIn = false }) {
           </div>
           <SavingsPreview />
         </div>
+        <HomeTour signedIn={isAuthenticated} />
         <section className="home-faq" id="questions">
           <h2>Common questions</h2>
           <div>{questions.map(([question, answer]) => (

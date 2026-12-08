@@ -91,3 +91,73 @@
   .preview-top span { font-size: .68rem; }
   .month-bars { margin: 14px 0 20px; }
 }
+
+.home-tour { margin: 0 var(--inset); }
+.tour-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(60px, 6vw, 96px) 0;
+  border-top: 1px solid #e1d7cf;
+}
+.tour-copy h2 {
+  font-size: clamp(2.4rem, 4vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -.065em;
+  font-weight: 550;
+  text-wrap: balance;
+}
+.tour-copy p, .tour-start p { color: #60554e; line-height: 1.7; max-width: 46ch; }
+.tour-copy p { margin-top: 22px; font-size: 1.1rem; }
+.tour-paper, .tour-chat {
+  padding: clamp(22px, 3vw, 46px);
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 22px 50px -32px #73270640;
+}
+#transactions .tour-paper { min-height: 450px; }
+.tour-line, .spend-key div, .spend-key dt { display: flex; align-items: center; gap: 10px; }
+.tour-line select { margin-left: auto; background: #f8f1eb; border-radius: 30px; padding: 9px 14px; }
+.tour-total { font-size: 2.6rem; letter-spacing: -.06em; margin: 8px 0 16px; }
+.purchase { padding: 15px 0; border-top: 1px solid #eee5df; }
+.purchase svg { color: #ac3a15; }
+.purchase strong, .spend-key dd { margin-left: auto; font-variant-numeric: tabular-nums; }
+.breakdown .tour-paper { grid-area: 1 / 1; }
+.spend-ring { width: min(75%, 248px); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 28px; display: grid; place-items: center; }
+.spend-ring div { background: white; width: 74%; aspect-ratio: 1; border-radius: 50%; display: grid; align-content: center; text-align: center; font-size: .85rem; }
+.spend-ring strong { font-size: clamp(1.3rem, 2.2vw, 2rem); letter-spacing: -.05em; }
+.spend-key { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; font-size: .9rem; }
+.spend-key i { width: 11px; height: 11px; border-radius: 50%; }
+.tour-ai {
+  background: var(--sunset);
+  border-radius: 36px;
+  padding-inline: var(--inset);
+  color: white;
+}
+.tour-ai .tour-copy p { color: #fff2e8; }
+.tour-prompts { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+.tour-prompts button { text-align: left; font-size: .9rem; padding: 11px 17px; border-radius: 32px; border: 1px solid #ffffff85; background: #47070044; }
+.tour-prompts button[aria-pressed=true], .tour-prompts button:hover { background: white; color: #431505; }
+.tour-prompts button:focus-visible { outline-color: white; }
+.tour-chat { color: #24150f; }
+.tour-chat svg { color: #ad401b; }
+.tour-chat p { width: fit-content; max-width: 94%; line-height: 1.6; padding: 16px 20px; border-radius: 24px 24px 24px 5px; background: #faf0e7; }
+.tour-chat p:first-child { margin: 36px 0 16px auto; border-radius: 24px 24px 5px; background: #211915; color: white; }
+.tour-start { border: 0; }
+.tour-start h3 { font-size: 1.35rem; letter-spacing: -.04em; font-weight: 550; margin-bottom: 6px; }
+.tour-start p + h3 { margin-top: 24px; }
+.tour-start .dark-pill { margin-top: 28px; padding: 15px 24px; }
+@media (max-width: 1150px) {
+  .spend-key { grid-template-columns: 1fr; }
+}
+@media (max-width: 850px) {
+  .tour-row { grid-template-columns: minmax(0, 1fr); padding-block: 44px; }
+  .breakdown .tour-paper { grid-area: auto; }
+  .tour-ai { border-radius: 26px; }
+  .tour-ai h2 { font-size: clamp(2rem, 7vw, 3.2rem); }
+  .tour-chat { padding: 18px; font-size: .93rem; }
+  .tour-line select { max-width: 48%; padding: 9px; }
+  .purchase { font-size: .9rem; }
+  .tour-copy p { font-size: 1rem; }
+}
